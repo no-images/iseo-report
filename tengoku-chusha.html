@@ -181,8 +181,8 @@ figure.photo-side img{width:100%;display:block}
 @media (max-width:760px){.page-grid{gap:6px}.page-grid button{height:160px}}
 .pageviewer{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:1001;display:flex;flex-direction:column;align-items:center}
 .pageviewer[hidden]{display:none}
-.pageviewer .pv-stage{flex:1;width:100%;min-height:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.pageviewer .pv-stage img{max-width:94vw;max-height:100%;display:block;cursor:default}
+.pageviewer .pv-stage{flex:1;width:100%;min-height:0;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:none}
+.pageviewer .pv-stage img{max-width:94vw;max-height:100%;display:block;cursor:default;touch-action:none;-webkit-user-drag:none;user-select:none}
 .pageviewer .pv-bar{display:flex;align-items:center;gap:18px;padding:12px 0 20px}
 .pageviewer .pv-btn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 22px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 .pageviewer .pv-btn:hover:not(:disabled){background:rgba(255,255,255,.25)}
@@ -191,13 +191,11 @@ figure.photo-side img{width:100%;display:block}
 .pageviewer .pv-close{position:absolute;top:12px;right:16px;background:none;border:none;color:#fff;font-size:32px;line-height:1;cursor:pointer;padding:6px;z-index:2}
 
 /* ===== lang toggle (JP/EN, static DeepL translation) ===== */
-.hero-wrap{position:relative;display:block;line-height:0}
-.hero-wrap img{width:100%;height:auto;display:block}
-.lang-toggle{position:absolute;right:10px;bottom:10px;display:flex;gap:5px;align-items:center;margin:0;z-index:3}
-.lang-toggle button{border:1px solid #203149;color:#203149;background:rgba(255,255,255,.92);border-radius:999px;padding:5px 11px;font-size:11px;line-height:1.5;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:.05em;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.lang-toggle{display:flex;gap:5px;align-items:center;justify-content:flex-end;margin:8px 0 0}
+.lang-toggle button{border:1px solid #203149;color:#203149;background:#fff;border-radius:999px;padding:5px 11px;font-size:11px;line-height:1.5;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:.05em}
 .lang-toggle button.active{background:#203149;color:#fff}
-.lang-toggle button:hover:not(.active){background:#fff}
-@media (max-width:760px){.lang-toggle{right:8px;bottom:8px}.lang-toggle button{padding:5px 10px;font-size:11px}}
+.lang-toggle button:hover:not(.active){background:#eef2f6}
+@media (max-width:760px){.lang-toggle button{padding:5px 10px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -227,11 +225,10 @@ figure.photo-side img{width:100%;display:block}
 <article class="main">
 <p class="kicker">PEPPERLAND ライブレポート</p>
 
-<figure class="photo hero-photo"><div class="hero-wrap"><img src="img/tengoku_main.jpg" alt="天国注射 PEPPERLANDでのライヴ">
+<figure class="photo hero-photo"><img src="img/tengoku_main.jpg" alt="天国注射 PEPPERLANDでのライヴ">
 <div class="lang-toggle" role="group" aria-label="Language / 言語切替">
 <button type="button" id="lt-jp" class="active">日本語</button>
 <button type="button" id="lt-en">ENGLISH</button>
-</div>
 </div>
 </figure>
 
@@ -528,8 +525,33 @@ figure.photo-side img{width:100%;display:block}
   pvPrev.addEventListener('click', function(e){ e.stopPropagation(); show(cur - 1); });
   pvNext.addEventListener('click', function(e){ e.stopPropagation(); show(cur + 1); });
   document.getElementById('pv-close').addEventListener('click', function(e){ e.stopPropagation(); closePv(); });
-  document.getElementById('pv-stage').addEventListener('click', closePv);
+  document.getElementById('pv-stage').addEventListener('click', function(){ if(!pvSwiped){ closePv(); } });
   pvImg.addEventListener('click', function(e){ e.stopPropagation(); });
+  // swipe / flick to turn pages (touch)
+  var pvSwiped = false;
+  var pvTx = null, pvTy = null;
+  var pvStage = document.getElementById('pv-stage');
+  pvStage.addEventListener('touchstart', function(e){
+    if(e.touches.length === 1){ pvTx = e.touches[0].clientX; pvTy = e.touches[0].clientY; }
+  }, {passive: true});
+  pvStage.addEventListener('touchmove', function(e){
+    if(pvTx === null || e.touches.length !== 1){ return; }
+    var mdx = e.touches[0].clientX - pvTx;
+    var mdy = e.touches[0].clientY - pvTy;
+    if(Math.abs(mdx) > 10 && Math.abs(mdx) > Math.abs(mdy)){ e.preventDefault(); }
+  }, {passive: false});
+  pvStage.addEventListener('touchend', function(e){
+    if(pvTx === null){ return; }
+    var dx = e.changedTouches[0].clientX - pvTx;
+    var dy = e.changedTouches[0].clientY - pvTy;
+    pvTx = null; pvTy = null;
+    if(Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.4){
+      pvSwiped = true;
+      if(dx < 0){ show(cur + 1); } else { show(cur - 1); }
+      setTimeout(function(){ pvSwiped = false; }, 400);
+    }
+  });
+  pvStage.addEventListener('touchcancel', function(){ pvTx = null; pvTy = null; });
   document.addEventListener('keydown', function(e){
     if(pv.hidden){ return; }
     if(e.key === 'Escape'){ closePv(); }
