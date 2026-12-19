@@ -191,6 +191,8 @@ figure.photo-side img{width:100%;display:block}
 .pageviewer .pv-close{position:absolute;top:12px;right:16px;background:none;border:none;color:#fff;font-size:32px;line-height:1;cursor:pointer;padding:6px;z-index:2}
 
 /* ===== lang toggle (JP/EN, static DeepL translation) ===== */
+.hero-wrap{position:relative;display:block;line-height:0}
+.hero-wrap img{width:100%;height:auto;display:block}
 .lang-toggle{position:absolute;right:10px;bottom:10px;display:flex;gap:5px;align-items:center;margin:0;z-index:3}
 .lang-toggle button{border:1px solid #203149;color:#203149;background:rgba(255,255,255,.92);border-radius:999px;padding:5px 11px;font-size:11px;line-height:1.5;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:.05em;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .lang-toggle button.active{background:#203149;color:#fff}
@@ -225,10 +227,11 @@ figure.photo-side img{width:100%;display:block}
 <article class="main">
 <p class="kicker">PEPPERLAND ライブレポート</p>
 
-<figure class="photo hero-photo"><img src="img/tengoku_main.jpg" alt="天国注射 PEPPERLANDでのライヴ">
+<figure class="photo hero-photo"><div class="hero-wrap"><img src="img/tengoku_main.jpg" alt="天国注射 PEPPERLANDでのライヴ">
 <div class="lang-toggle" role="group" aria-label="Language / 言語切替">
 <button type="button" id="lt-jp" class="active">日本語</button>
 <button type="button" id="lt-en">ENGLISH</button>
+</div>
 </div>
 </figure>
 
