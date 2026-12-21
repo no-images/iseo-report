@@ -153,49 +153,31 @@ figure.photo-side img{width:100%;display:block}
 .card .thumb img{width:168px;height:112px;object-fit:cover;display:block}
 
 
-/* ===== mobile nav (hamburger, pepperland.net style) ===== */
+/* ===== mobile nav (B+D composite: slim reading header + white lines & MENU label) ===== */
 .nav-toggle{display:none}
+.site-header nav li.nav-sns{display:none}
+.site-header{transition:transform .25s ease}
 @media (max-width:760px){
-.site-header .inner{flex-wrap:nowrap;padding:12px 15px;gap:12px}
-.site-header .logo img{width:180px}
+.site-header.header-hidden{transform:translateY(-100%)}
+.site-header .inner{flex-wrap:nowrap;padding:8px 12px;gap:10px}
+.site-header .logo img{width:150px}
 .site-header nav{display:none}
-.site-header .sns{margin-left:auto}
-.nav-toggle{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:46px;height:46px;background:#fff;border:1px solid #b9c4cf;border-radius:2px;cursor:pointer;padding:0;flex:0 0 auto}
-.nav-toggle span{display:block;width:24px;height:3px;background:#203149;transition:transform .2s,opacity .2s}
-.site-header.nav-open .nav-toggle span:nth-child(1){transform:translateY(8px) rotate(45deg)}
-.site-header.nav-open .nav-toggle span:nth-child(2){opacity:0}
-.site-header.nav-open .nav-toggle span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.site-header .sns{display:none}
+.nav-toggle{display:flex;flex-direction:row;justify-content:center;align-items:center;gap:9px;background:transparent;border:none;cursor:pointer;padding:10px 2px;margin-left:auto;flex:0 0 auto}
+.nav-toggle .bar{display:block;width:22px;height:2px;background:#fff;transition:transform .2s,opacity .2s}
+.nav-toggle .lines{display:flex;flex-direction:column;gap:5px}
+.nav-toggle .nav-toggle-text{display:block;color:#fff;font-size:12px;font-weight:700;letter-spacing:.18em;line-height:1}
+.site-header.nav-open .nav-toggle .lines .bar:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.site-header.nav-open .nav-toggle .lines .bar:nth-child(2){opacity:0}
+.site-header.nav-open .nav-toggle .lines .bar:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .site-header.nav-open nav{display:block;position:absolute;top:100%;left:0;right:0;background:#fff;box-shadow:0 10px 18px rgba(0,0,0,.18)}
 .site-header.nav-open nav ul{flex-direction:column;gap:0;justify-content:flex-start;flex-wrap:nowrap}
 .site-header.nav-open nav li{border-bottom:1px solid #eef1f4}
 .site-header.nav-open nav a{display:block;color:#29a9e1;font-size:15px;font-weight:600;letter-spacing:.06em;padding:13px 20px}
+.site-header nav li.nav-sns{display:none}
+.site-header.nav-open nav li.nav-sns{display:flex;gap:6px;padding:6px 10px}
+.site-header.nav-open nav li.nav-sns a{display:inline-block;padding:7px 10px;font-size:13px}
 }
-
-/* ===== original PDF pages ===== */
-.pdf-pages{clear:both;margin-top:44px;border-top:1px solid #eee;padding-top:26px}
-.pdf-pages h2{font-size:17px;color:#203149;margin:0 0 14px}
-.page-grid{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding-bottom:8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-.page-grid button{flex:0 0 auto;height:220px;padding:0;border:1px solid #ddd;background:#fff;cursor:pointer;line-height:0;font-family:inherit}
-.page-grid button img{height:100%;width:auto;display:block}
-.page-grid button:hover{border-color:#203149}
-@media (max-width:760px){.page-grid{gap:6px}.page-grid button{height:160px}}
-.pageviewer{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:1001;display:flex;flex-direction:column;align-items:center}
-.pageviewer[hidden]{display:none}
-.pageviewer .pv-stage{flex:1;width:100%;min-height:0;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:none}
-.pageviewer .pv-stage img{max-width:94vw;max-height:100%;display:block;cursor:default;touch-action:none;-webkit-user-drag:none;user-select:none}
-.pageviewer .pv-bar{display:flex;align-items:center;gap:18px;padding:12px 0 20px}
-.pageviewer .pv-btn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 22px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
-.pageviewer .pv-btn:hover:not(:disabled){background:rgba(255,255,255,.25)}
-.pageviewer .pv-btn:disabled{opacity:.35;cursor:default}
-.pageviewer .pv-count{color:#eee;font-size:14px;letter-spacing:.1em;min-width:3.5em;text-align:center}
-.pageviewer .pv-close{position:absolute;top:12px;right:16px;background:none;border:none;color:#fff;font-size:32px;line-height:1;cursor:pointer;padding:6px;z-index:2}
-
-/* ===== lang toggle (JP/EN, static DeepL translation) ===== */
-.lang-toggle{display:flex;gap:5px;align-items:center;justify-content:flex-end;margin:8px 0 0}
-.lang-toggle button{border:1px solid #203149;color:#203149;background:#fff;border-radius:999px;padding:5px 11px;font-size:11px;line-height:1.5;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:.05em}
-.lang-toggle button.active{background:#203149;color:#fff}
-.lang-toggle button:hover:not(.active){background:#eef2f6}
-@media (max-width:760px){.lang-toggle button{padding:5px 10px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -211,13 +193,14 @@ figure.photo-side img{width:100%;display:block}
 <li><a href="http://www.pepperland.net/index.html#cont3">TOPICS</a></li>
 <li><a href="http://www.pepperland.net/index.html#cont4">ACCESS</a></li>
 <li><a href="http://www.pepperland.net/index.html#cont5">INFO</a></li>
+<li class="nav-sns"><a href="https://twitter.com/pepperland1974" target="_blank" rel="noopener">X (Twitter)</a><a href="https://www.facebook.com/LivehousePEPPERLAND" target="_blank" rel="noopener">Facebook</a></li>
 </ul>
 </nav>
 <div class="sns">
 <a href="https://twitter.com/pepperland1974" target="_blank" rel="noopener"><img src="img/icon_x.png" alt="X (Twitter)"></a>
 <a href="https://www.facebook.com/LivehousePEPPERLAND" target="_blank" rel="noopener"><img src="img/icon_fb.png" alt="Facebook"></a>
 </div>
-<button type="button" class="nav-toggle" id="nav-toggle" aria-label="メニュー" aria-expanded="false"><span></span><span></span><span></span></button>
+<button type="button" class="nav-toggle" id="nav-toggle" aria-label="メニュー" aria-expanded="false"><span class="lines"><span class="bar"></span><span class="bar"></span><span class="bar"></span></span><span class="nav-toggle-text">MENU</span></button>
 </div>
 </header>
 
@@ -385,20 +368,28 @@ figure.photo-side img{width:100%;display:block}
 <ul class="arc-names">
 <li><a href="tengoku-chusha.html">天国注射</a></li>
 <li><a href="yokushin.html">ヨークシン</a></li>
+<li><a href="yahho.html">やっほー</a></li>
 <li><a href="psudoku.html">PSUDOKU</a></li>
 <li><a href="jubee-aftervoid.html">JUBEE＋AFTERVOID</a></li>
 <li><a href="five-no-risk.html">FIVE NO RISK</a></li>
 <li><a href="a-flood-of-circle.html">a flood of circle</a></li>
 <li><a href="re-buried.html">RE-BURIED</a></li>
+<li><a href="sedimentum.html">SEDIMENTUM</a></li>
 <li><a href="numb.html">NUMB</a></li>
+<li><a href="wakadanna.html">若旦那</a></li>
 <li><a href="umbrella.html">umbrella</a></li>
 <li><a href="ito-sakura.html">いとうさくら</a></li>
+<li><a href="kyokudo.html">京極堂</a></li>
 <li><a href="guitar-wolf.html">ギターウルフ</a></li>
 <li><a href="big-boys-after.html">Big Boys</a></li>
+<li><a href="chaos-language.html">CHAOS &amp; LANGUAGE</a></li>
+<li><a href="furukawa.html">フルカワユタカ</a></li>
 <li><a href="ishiatama-jizo.html">石頭地蔵</a></li>
 <li><a href="kuro-team.html">黒チーム</a></li>
 <li><a href="kanazuchi-swimmy.html">かなづちスイミー</a></li>
 <li><a href="big-boys-screening.html">Big Boys</a></li>
+<li><a href="shonen-bat.html">Shonen Bat</a></li>
+<li><a href="skizophrenia.html">SKIZOPHRENIA!</a></li>
 <li><a href="rrose-selavy-celine.html">Rrose Selavy:Celine</a></li>
 </ul>
 </aside>
@@ -488,6 +479,7 @@ figure.photo-side img{width:100%;display:block}
   btn.addEventListener('click', function(){
     var open = header.classList.toggle('nav-open');
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if(open){ header.classList.remove('header-hidden'); }
   });
   header.querySelectorAll('nav a').forEach(function(a){
     a.addEventListener('click', function(){
@@ -495,6 +487,16 @@ figure.photo-side img{width:100%;display:block}
       btn.setAttribute('aria-expanded', 'false');
     });
   });
+  var lastY = window.scrollY || 0;
+  window.addEventListener('scroll', function(){
+    var y = window.scrollY || 0;
+    if(y > 140 && y > lastY + 4 && !header.classList.contains('nav-open')){
+      header.classList.add('header-hidden');
+    } else if(y < lastY - 4 || y <= 140){
+      header.classList.remove('header-hidden');
+    }
+    lastY = y;
+  }, {passive:true});
 })();
 </script>
 

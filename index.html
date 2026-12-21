@@ -168,22 +168,30 @@ aside.archive h2{font-size:15px;color:#203149;letter-spacing:.1em;border-bottom:
 .idx-pager button:disabled{opacity:.35;cursor:default}
 .idx-pager .page-info{font-size:13px;color:#555;letter-spacing:.1em;white-space:nowrap}
 @media (max-width:760px){aside.archive{flex:none;width:100%}}
-/* ===== mobile nav (hamburger, pepperland.net style) ===== */
+/* ===== mobile nav (B+D composite: slim reading header + white lines & MENU label) ===== */
 .nav-toggle{display:none}
+.site-header nav li.nav-sns{display:none}
+.site-header{transition:transform .25s ease}
 @media (max-width:760px){
-.site-header .inner{flex-wrap:nowrap;padding:12px 15px;gap:12px}
-.site-header .logo img{width:180px}
+.site-header.header-hidden{transform:translateY(-100%)}
+.site-header .inner{flex-wrap:nowrap;padding:8px 12px;gap:10px}
+.site-header .logo img{width:150px}
 .site-header nav{display:none}
-.site-header .sns{margin-left:auto}
-.nav-toggle{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:46px;height:46px;background:#fff;border:1px solid #b9c4cf;border-radius:2px;cursor:pointer;padding:0;flex:0 0 auto}
-.nav-toggle span{display:block;width:24px;height:3px;background:#203149;transition:transform .2s,opacity .2s}
-.site-header.nav-open .nav-toggle span:nth-child(1){transform:translateY(8px) rotate(45deg)}
-.site-header.nav-open .nav-toggle span:nth-child(2){opacity:0}
-.site-header.nav-open .nav-toggle span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.site-header .sns{display:none}
+.nav-toggle{display:flex;flex-direction:row;justify-content:center;align-items:center;gap:9px;background:transparent;border:none;cursor:pointer;padding:10px 2px;margin-left:auto;flex:0 0 auto}
+.nav-toggle .bar{display:block;width:22px;height:2px;background:#fff;transition:transform .2s,opacity .2s}
+.nav-toggle .lines{display:flex;flex-direction:column;gap:5px}
+.nav-toggle .nav-toggle-text{display:block;color:#fff;font-size:12px;font-weight:700;letter-spacing:.18em;line-height:1}
+.site-header.nav-open .nav-toggle .lines .bar:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.site-header.nav-open .nav-toggle .lines .bar:nth-child(2){opacity:0}
+.site-header.nav-open .nav-toggle .lines .bar:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .site-header.nav-open nav{display:block;position:absolute;top:100%;left:0;right:0;background:#fff;box-shadow:0 10px 18px rgba(0,0,0,.18)}
 .site-header.nav-open nav ul{flex-direction:column;gap:0;justify-content:flex-start;flex-wrap:nowrap}
 .site-header.nav-open nav li{border-bottom:1px solid #eef1f4}
 .site-header.nav-open nav a{display:block;color:#29a9e1;font-size:15px;font-weight:600;letter-spacing:.06em;padding:13px 20px}
+.site-header nav li.nav-sns{display:none}
+.site-header.nav-open nav li.nav-sns{display:flex;gap:6px;padding:6px 10px}
+.site-header.nav-open nav li.nav-sns a{display:inline-block;padding:7px 10px;font-size:13px}
 }
 </style>
 </head>
@@ -200,13 +208,14 @@ aside.archive h2{font-size:15px;color:#203149;letter-spacing:.1em;border-bottom:
 <li><a href="http://www.pepperland.net/index.html#cont3">TOPICS</a></li>
 <li><a href="http://www.pepperland.net/index.html#cont4">ACCESS</a></li>
 <li><a href="http://www.pepperland.net/index.html#cont5">INFO</a></li>
+<li class="nav-sns"><a href="https://twitter.com/pepperland1974" target="_blank" rel="noopener">X (Twitter)</a><a href="https://www.facebook.com/LivehousePEPPERLAND" target="_blank" rel="noopener">Facebook</a></li>
 </ul>
 </nav>
 <div class="sns">
 <a href="https://twitter.com/pepperland1974" target="_blank" rel="noopener"><img src="img/icon_x.png" alt="X (Twitter)"></a>
 <a href="https://www.facebook.com/LivehousePEPPERLAND" target="_blank" rel="noopener"><img src="img/icon_fb.png" alt="Facebook"></a>
 </div>
-<button type="button" class="nav-toggle" id="nav-toggle" aria-label="メニュー" aria-expanded="false"><span></span><span></span><span></span></button>
+<button type="button" class="nav-toggle" id="nav-toggle" aria-label="メニュー" aria-expanded="false"><span class="lines"><span class="bar"></span><span class="bar"></span><span class="bar"></span></span><span class="nav-toggle-text">MENU</span></button>
 </div>
 </header>
 
@@ -219,20 +228,28 @@ aside.archive h2{font-size:15px;color:#203149;letter-spacing:.1em;border-bottom:
 <ol class="index">
 <li><a href="tengoku-chusha.html"><span class="idx-thumb"><img src="img/tengoku_main.jpg" alt="天国注射" loading="lazy"></span><span class="idx-main"><span class="idx-band">天国注射</span><span class="idx-title">天国注射　働く身体、踊る身体、反復をめぐるポストパンク</span><span class="idx-date">2026年12月16日</span></span></a></li>
 <li><a href="yokushin.html"><span class="idx-thumb"><img src="img/yokushin_main.jpg" alt="ヨークシン" loading="lazy"></span><span class="idx-main"><span class="idx-band">ヨークシン</span><span class="idx-title">ヨークシンに聴くトライブの現在と、カウンター・カルチャーの行方</span><span class="idx-date">2026年12月16日</span></span></a></li>
+<li><a href="yahho.html"><span class="idx-thumb"><img src="img/yahho_main.jpg" alt="やっほー" loading="lazy"></span><span class="idx-main"><span class="idx-band">やっほー</span><span class="idx-title">――六〇年代のアクショニズムは、なぜ十数秒のファストコアに甦ったのか</span><span class="idx-date">2026年12月16日</span></span></a></li>
 <li><a href="psudoku.html"><span class="idx-thumb"><img src="img/psudoku_main.jpg" alt="PSUDOKU" loading="lazy"></span><span class="idx-main"><span class="idx-band">PSUDOKU</span><span class="idx-title">PSUDOKU（from Norway）　グラインドコアにおける作曲と集団演奏</span><span class="idx-date">2026年12月15日</span></span></a></li>
 <li><a href="jubee-aftervoid.html"><span class="idx-thumb"><img src="img/jubee_main.jpg" alt="JUBEE＋AFTERVOID" loading="lazy"></span><span class="idx-main"><span class="idx-band">JUBEE＋AFTERVOID</span><span class="idx-title">JUBEE＋AFTERVOID　同じビートを違う歩幅で</span><span class="idx-date">2026年12月13日</span></span></a></li>
 <li><a href="five-no-risk.html"><span class="idx-thumb"><img src="img/fivenorisk_main.jpg" alt="FIVE NO RISK" loading="lazy"></span><span class="idx-main"><span class="idx-band">FIVE NO RISK</span><span class="idx-title">FIVE NO RISK　この歌の声は誰のものか</span><span class="idx-date">2026年12月5日</span></span></a></li>
 <li><a href="a-flood-of-circle.html"><span class="idx-thumb"><img src="img/flood_main.jpg" alt="a flood of circle" loading="lazy"></span><span class="idx-main"><span class="idx-band">a flood of circle</span><span class="idx-title">――a flood of circleが発明したビート</span><span class="idx-date">2026年12月4日</span></span></a></li>
 <li><a href="re-buried.html"><span class="idx-thumb"><img src="img/reburied_main.jpg" alt="RE-BURIED" loading="lazy"></span><span class="idx-main"><span class="idx-band">RE-BURIED</span><span class="idx-title">――RE-BURIED、シアトルのデス・メタルが開く嫌悪と哀悼のあいだ</span><span class="idx-date">2026年11月27日</span></span></a></li>
+<li><a href="sedimentum.html"><span class="idx-thumb"><img src="img/sedimentu_main.jpg" alt="SEDIMENTUM" loading="lazy"></span><span class="idx-main"><span class="idx-band">SEDIMENTUM</span><span class="idx-title">――SEDIMENTUM、ケベックのデス／ドゥーム・メタルが開く地下の世界</span><span class="idx-date">2026年11月25日</span></span></a></li>
 <li><a href="numb.html"><span class="idx-thumb"><img src="img/numb_main.jpg" alt="NUMB" loading="lazy"></span><span class="idx-main"><span class="idx-band">NUMB</span><span class="idx-title">――NUMB、東京ハードコア三十一年の歴史が岡山で鳴らしたもの</span><span class="idx-date">2026年11月22日</span></span></a></li>
+<li><a href="wakadanna.html"><span class="idx-thumb"><img src="img/wakadanna_main.jpg" alt="若旦那" loading="lazy"></span><span class="idx-main"><span class="idx-band">若旦那</span><span class="idx-title">――若旦那／新羅慎二、レベル・ミュージックのもう一つの姿</span><span class="idx-date">2026年11月22日</span></span></a></li>
 <li><a href="umbrella.html"><span class="idx-thumb"><img src="img/umbrella_main.jpg" alt="umbrella" loading="lazy"></span><span class="idx-main"><span class="idx-band">umbrella</span><span class="idx-title">――umbrella「空間系オルタナティヴ」と残響がつくる居場所</span><span class="idx-date">2026年11月20日</span></span></a></li>
 <li><a href="ito-sakura.html"><span class="idx-thumb"><img src="img/sakura_main.jpg" alt="いとうさくら" loading="lazy"></span><span class="idx-main"><span class="idx-band">いとうさくら</span><span class="idx-title">――いとうさくら、傷を「プロテスト」に変える反抗の歌</span><span class="idx-date">2026年11月18日</span></span></a></li>
+<li><a href="kyokudo.html"><span class="idx-thumb"><img src="img/kyokudo_main.jpg" alt="京極堂" loading="lazy"></span><span class="idx-main"><span class="idx-band">京極堂</span><span class="idx-title">京極堂、「明るいディストピア」に潜む毒と、歌の反転の力</span><span class="idx-date">2026年11月8日</span></span></a></li>
 <li><a href="guitar-wolf.html"><span class="idx-thumb"><img src="img/guitarwolf_main.jpg" alt="ギターウルフ" loading="lazy"></span><span class="idx-main"><span class="idx-band">ギターウルフ</span><span class="idx-title">ギターウルフ、ノイズと速度が解き放つガレージ・ロックの衝動</span><span class="idx-date">2026年11月6日</span></span></a></li>
 <li><a href="big-boys-after.html"><span class="idx-thumb"><img src="img/bigboys_after_main.jpg" alt="Big Boys" loading="lazy"></span><span class="idx-main"><span class="idx-band">Big Boys</span><span class="idx-title">Big Boysが現在に突きつけるPUNK衝動と、PEPPERLANDの半世紀</span><span class="idx-date">2026年11月5日</span></span></a></li>
+<li><a href="chaos-language.html"><span class="idx-thumb"><img src="img/chaos_main.jpg" alt="CHAOS &amp; LANGUAGE" loading="lazy"></span><span class="idx-main"><span class="idx-band">CHAOS &amp; LANGUAGE</span><span class="idx-title">CHAOS &amp; LANGUAGE、「道の華」から日本詩歌の深層を経て、再び歌へ</span><span class="idx-date">2026年11月4日</span></span></a></li>
+<li><a href="furukawa.html"><span class="idx-thumb"><img src="img/furukawa_main.jpg" alt="フルカワユタカ" loading="lazy"></span><span class="idx-main"><span class="idx-band">フルカワユタカ</span><span class="idx-title">――「無限大ダンスタイム」ロックの時間が解体された瞬間</span><span class="idx-date">2026年10月30日</span></span></a></li>
 <li><a href="ishiatama-jizo.html"><span class="idx-thumb"><img src="img/jizo_main.jpg" alt="石頭地蔵" loading="lazy"></span><span class="idx-main"><span class="idx-band">石頭地蔵</span><span class="idx-title">石頭地蔵、「換骨奪胎」するポスト・パンクの現在</span><span class="idx-date">2026年10月24日</span></span></a></li>
 <li><a href="kuro-team.html"><span class="idx-thumb"><img src="img/kuroteam_main.jpg" alt="黒チーム" loading="lazy"></span><span class="idx-main"><span class="idx-band">黒チーム</span><span class="idx-title">黒チーム、問い直す日本社会とアングラの潜勢力</span><span class="idx-date">2026年10月23日</span></span></a></li>
 <li><a href="kanazuchi-swimmy.html"><span class="idx-thumb"><img src="img/kanazuchi_main.jpg" alt="かなづちスイミー" loading="lazy"></span><span class="idx-main"><span class="idx-band">かなづちスイミー</span><span class="idx-title">「かなづちスイミー」と「矢野ゾミ、歌が開くもう一つの回路</span><span class="idx-date">2026年10月18日</span></span></a></li>
 <li><a href="big-boys-screening.html"><span class="idx-thumb"><img src="img/bigboys_info_main.jpg" alt="Big Boys" loading="lazy"></span><span class="idx-main"><span class="idx-band">Big Boys</span><span class="idx-title">映画を通して、ストリートの自由とアメリカの現在を確かめる</span><span class="idx-date">2026年10月15日</span></span></a></li>
+<li><a href="shonen-bat.html"><span class="idx-thumb"><img src="img/shonenbat_main.jpg" alt="Shonen Bat" loading="lazy"></span><span class="idx-main"><span class="idx-band">Shonen Bat</span><span class="idx-title">Shonen Batが鳴らす、まだ見ぬ時間</span><span class="idx-date">2026年10月11日</span></span></a></li>
+<li><a href="skizophrenia.html"><span class="idx-thumb"><img src="img/skizophrenia_main.jpg" alt="SKIZOPHRENIA!" loading="lazy"></span><span class="idx-main"><span class="idx-band">SKIZOPHRENIA!</span><span class="idx-title">——SKIZOPHRENIA!と「津山PUNK前史」から</span><span class="idx-date">2026年10月3日</span></span></a></li>
 <li><a href="rrose-selavy-celine.html"><span class="idx-thumb"><img src="img/rrose_main.jpg" alt="Rrose Selavy:Celine" loading="lazy"></span><span class="idx-main"><span class="idx-band">Rrose Selavy:Celine</span><span class="idx-title">Rrose Selavy/Celineと憑在論</span><span class="idx-date">2026年9月15日</span></span></a></li>
 </ol>
 <div class="idx-pager">
@@ -248,20 +265,28 @@ aside.archive h2{font-size:15px;color:#203149;letter-spacing:.1em;border-bottom:
 <ul class="arc-names">
 <li><a href="tengoku-chusha.html">天国注射</a></li>
 <li><a href="yokushin.html">ヨークシン</a></li>
+<li><a href="yahho.html">やっほー</a></li>
 <li><a href="psudoku.html">PSUDOKU</a></li>
 <li><a href="jubee-aftervoid.html">JUBEE＋AFTERVOID</a></li>
 <li><a href="five-no-risk.html">FIVE NO RISK</a></li>
 <li><a href="a-flood-of-circle.html">a flood of circle</a></li>
 <li><a href="re-buried.html">RE-BURIED</a></li>
+<li><a href="sedimentum.html">SEDIMENTUM</a></li>
 <li><a href="numb.html">NUMB</a></li>
+<li><a href="wakadanna.html">若旦那</a></li>
 <li><a href="umbrella.html">umbrella</a></li>
 <li><a href="ito-sakura.html">いとうさくら</a></li>
+<li><a href="kyokudo.html">京極堂</a></li>
 <li><a href="guitar-wolf.html">ギターウルフ</a></li>
 <li><a href="big-boys-after.html">Big Boys</a></li>
+<li><a href="chaos-language.html">CHAOS &amp; LANGUAGE</a></li>
+<li><a href="furukawa.html">フルカワユタカ</a></li>
 <li><a href="ishiatama-jizo.html">石頭地蔵</a></li>
 <li><a href="kuro-team.html">黒チーム</a></li>
 <li><a href="kanazuchi-swimmy.html">かなづちスイミー</a></li>
 <li><a href="big-boys-screening.html">Big Boys</a></li>
+<li><a href="shonen-bat.html">Shonen Bat</a></li>
+<li><a href="skizophrenia.html">SKIZOPHRENIA!</a></li>
 <li><a href="rrose-selavy-celine.html">Rrose Selavy:Celine</a></li>
 </ul>
 </aside>
@@ -283,6 +308,7 @@ aside.archive h2{font-size:15px;color:#203149;letter-spacing:.1em;border-bottom:
   btn.addEventListener('click', function(){
     var open = header.classList.toggle('nav-open');
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if(open){ header.classList.remove('header-hidden'); }
   });
   header.querySelectorAll('nav a').forEach(function(a){
     a.addEventListener('click', function(){
@@ -290,6 +316,16 @@ aside.archive h2{font-size:15px;color:#203149;letter-spacing:.1em;border-bottom:
       btn.setAttribute('aria-expanded', 'false');
     });
   });
+  var lastY = window.scrollY || 0;
+  window.addEventListener('scroll', function(){
+    var y = window.scrollY || 0;
+    if(y > 140 && y > lastY + 4 && !header.classList.contains('nav-open')){
+      header.classList.add('header-hidden');
+    } else if(y < lastY - 4 || y <= 140){
+      header.classList.remove('header-hidden');
+    }
+    lastY = y;
+  }, {passive:true});
 })();
 </script>
 
